@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big D Companies — Brand Message Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;900&display=swap');
+
+  :root {
+    --yellow: #fff200;
+    --black: #000000;
+    --white: #ffffff;
+    --gray-light: #f5f5f5;
+    --gray-mid: #e0e0e0;
+    --gray-text: #333333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito Sans', Arial, sans-serif;
+    background: #e8e8e8;
+    color: var(--gray-text);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .page {
+    width: 850px;
+    margin: 0 auto;
+    background: white;
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .page { width: 100%; margin: 0; }
+    .no-print { display: none; }
+    .section { page-break-inside: avoid; }
+  }
+
+  /* PRINT BUTTON */
+  .print-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--black); color: var(--yellow);
+    text-align: center; padding: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900; font-size: 13px; letter-spacing: 1px;
+    z-index: 999; cursor: pointer;
+  }
+  .print-bar:hover { background: #222; }
+  body { padding-top: 40px; }
+  @media print { .print-bar { display: none; } body { padding-top: 0; } }
+
+  /* COVER PAGE */
+  .cover {
+    background: var(--white);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 60px 50px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 8px solid var(--yellow);
+  }
+  .cover-accent {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 10px;
+    background: var(--yellow);
+  }
+  .cover-logo-area {
+    position: absolute; top: 40px; right: 50px;
+    display: flex; flex-direction: column; align-items: center;
+    z-index: 2;
+  }
+  .logo-box {
+    width: 220px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-box img {
+    width: 100%; height: auto; display: block;
+  }
+  .badge {
+    margin-top: 14px;
+    background: var(--black);
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    width: 80px; height: 80px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .badge-num { font-size: 22px; font-weight: 900; color: var(--yellow); line-height: 1; }
+  .badge-yrs { font-size: 7px; font-weight: 900; color: var(--yellow); letter-spacing: 1px; text-transform: uppercase; }
+  .badge-dates { font-size: 7px; color: var(--white); letter-spacing: 0.5px; margin-top: 2px; }
+
+  .cover-content { position: relative; z-index: 2; }
+  .cover-eyebrow {
+    color: var(--yellow); font-size: 11px; font-weight: 900;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .cover-title {
+    color: var(--white); font-size: 42px; font-weight: 900;
+    line-height: 1.1; margin-bottom: 8px; max-width: 420px;
+  }
+  .cover-title span { color: var(--yellow); }
+  .cover-subtitle {
+    color: #aaaaaa; font-size: 15px; font-weight: 600;
+    margin-bottom: 30px; max-width: 380px;
+  }
+  .cover-meta {
+    display: flex; gap: 30px; margin-top: 10px;
+  }
+  .cover-meta-item { display: flex; flex-direction: column; }
+  .cover-meta-label { color: #666; font-size: 9px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+  .cover-meta-value { color: var(--white); font-size: 12px; font-weight: 700; }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    background: var(--black);
+    padding: 18px 60px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-num {
+    background: var(--yellow); color: var(--black);
+    font-size: 11px; font-weight: 900; width: 28px; height: 28px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    letter-spacing: 0; flex-shrink: 0;
+  }
+  .section-title {
+    color: var(--white); font-size: 16px; font-weight: 900;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .section-title span { color: var(--yellow); }
+
+  /* CONTENT */
+  .section { padding: 40px 60px; }
+  .section-alt { background: var(--gray-light); }
+
+  h3 {
+    font-size: 13px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--black);
+    border-left: 4px solid var(--yellow); padding-left: 12px;
+    margin: 24px 0 10px;
+  }
+  h3:first-child { margin-top: 0; }
+
+  p { margin-bottom: 10px; font-size: 13px; line-height: 1.7; color: #444; }
+  p:last-child { margin-bottom: 0; }
+
+  /* CALLOUT BOX */
+  .callout {
+    background: var(--yellow); border-left: 6px solid var(--black);
+    padding: 16px 20px; margin: 20px 0; border-radius: 0 6px 6px 0;
+  }
+  .callout p { color: var(--black); font-weight: 700; margin: 0; font-size: 13px; }
+  .callout-label {
+    font-size: 9px; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; color: #555; margin-bottom: 6px;
+  }
+
+  .callout-dark {
+    background: var(--black); border-left: 6px solid var(--yellow);
+    padding: 16px 20px; margin: 20px 0; border-radius: 0 6px 6px 0;
+  }
+  .callout-dark p { color: var(--white); font-weight: 600; margin: 0; font-size: 13px; }
+  .callout-dark .callout-label { color: var(--yellow); }
+
+  /* PILLARS */
+  .pillar {
+    border: 2px solid var(--black); margin: 20px 0; border-radius: 8px; overflow: hidden;
+  }
+  .pillar-header {
+    background: var(--black); padding: 12px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .pillar-num {
+    background: var(--yellow); color: var(--black);
+    font-weight: 900; font-size: 14px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pillar-name { color: var(--white); font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+  .pillar-body { padding: 20px; }
+  .pillar-desc { font-size: 13px; color: #444; margin-bottom: 14px; line-height: 1.7; }
+  .pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .pillar-card { background: var(--gray-light); padding: 14px; border-radius: 6px; }
+  .pillar-card-label { font-size: 9px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .pillar-card p { font-size: 12px; margin: 0; }
+  .pillar-claims { background: var(--black); padding: 14px 20px; }
+  .pillar-claims .pillar-card-label { color: var(--yellow); }
+  .claim { color: var(--white); font-size: 12px; font-style: italic; margin: 4px 0; padding-left: 12px; border-left: 3px solid var(--yellow); }
+
+  /* AUDIENCE CARDS */
+  .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  .audience-card { border: 2px solid var(--gray-mid); border-radius: 8px; overflow: hidden; }
+  .audience-card-header { background: var(--black); padding: 10px 16px; }
+  .audience-card-title { color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .audience-card-body { padding: 14px 16px; }
+  .audience-tag { font-size: 9px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin: 10px 0 4px; }
+  .audience-card-body p { font-size: 12px; margin: 0 0 6px; }
+  .msg-box { background: var(--yellow); padding: 10px 12px; border-radius: 4px; margin-top: 10px; }
+  .msg-box p { font-size: 12px; font-weight: 700; color: var(--black); margin: 0; }
+
+  /* DIFFERENTIATOR TABLE */
+  .diff-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 12px; }
+  .diff-table th { background: var(--black); color: var(--yellow); padding: 10px 14px; text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .diff-table td { padding: 10px 14px; border-bottom: 1px solid var(--gray-mid); vertical-align: top; }
+  .diff-table tr:nth-child(even) td { background: var(--gray-light); }
+  .diff-table td:first-child { font-weight: 700; color: var(--black); }
+  .strike { color: #cc0000; text-decoration: line-through; }
+  .check { color: #007700; font-weight: 700; }
+
+  /* PROOF GRID */
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .proof-item { background: var(--black); padding: 16px; border-radius: 6px; text-align: center; }
+  .proof-icon { display: none; }
+  .proof-label { color: var(--yellow); font-size: 13px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .proof-desc { color: #ccc; font-size: 11px; margin-top: 4px; line-height: 1.4; }
+
+  .gap-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 12px; }
+  .gap-table th { background: #333; color: var(--yellow); padding: 10px 14px; text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .gap-table td { padding: 10px 14px; border-bottom: 1px solid var(--gray-mid); vertical-align: top; }
+  .gap-table tr:nth-child(even) td { background: var(--gray-light); }
+
+  /* USE CASE */
+  .usecase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .usecase-card { border-radius: 8px; overflow: hidden; border: 2px solid var(--gray-mid); }
+  .usecase-card-top { background: var(--yellow); padding: 8px 14px; }
+  .usecase-card-top span { font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--black); }
+  .usecase-card-body { padding: 12px 14px; font-size: 12px; color: #444; line-height: 1.6; }
+  .usecase-card-body strong { display: block; font-size: 11px; font-weight: 900; color: var(--black); margin-bottom: 4px; }
+
+  /* ELEVATOR */
+  .elevator-block { margin: 16px 0; }
+  .elev-label { font-size: 9px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .elev-content { background: var(--gray-light); border-left: 4px solid var(--yellow); padding: 16px 20px; border-radius: 0 6px 6px 0; font-size: 13px; color: #333; line-height: 1.7; }
+
+  .tagline-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .tagline-chip { background: var(--black); color: var(--yellow); padding: 8px 18px; border-radius: 30px; font-size: 12px; font-weight: 900; }
+  .tagline-chip.primary { background: var(--yellow); color: var(--black); }
+
+  /* VOICE */
+  .voice-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+  .voice-col-head { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; padding: 8px 14px; margin-bottom: 10px; }
+  .voice-col-head.do { background: var(--yellow); color: var(--black); }
+  .voice-col-head.dont { background: #cc0000; color: var(--white); }
+  .voice-item { font-size: 12px; color: #444; padding: 8px 0; border-bottom: 1px solid var(--gray-mid); line-height: 1.5; }
+  .voice-item:last-child { border-bottom: none; }
+  .voice-item em { font-style: italic; color: #222; font-weight: 600; }
+
+  /* RECS */
+  .rec-block { display: flex; gap: 16px; margin: 14px 0; align-items: flex-start; }
+  .rec-num { background: var(--yellow); color: var(--black); font-weight: 900; font-size: 16px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .rec-content h4 { font-size: 13px; font-weight: 900; color: var(--black); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .rec-content p { font-size: 12px; color: #555; margin: 0; }
+
+  /* NEXT STEPS */
+  .steps-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .step-card { border-radius: 8px; overflow: hidden; }
+  .step-card-top { padding: 10px 14px; font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .step-card-top.yellow { background: var(--yellow); color: var(--black); }
+  .step-card-top.black { background: var(--black); color: var(--yellow); }
+  .step-card-top.gray { background: #555; color: var(--white); }
+  .step-card-body { background: var(--gray-light); padding: 14px; font-size: 12px; color: #444; line-height: 1.6; }
+  .step-item { padding: 5px 0; border-bottom: 1px solid var(--gray-mid); }
+  .step-item:last-child { border-bottom: none; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--black); padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-left { color: #666; font-size: 10px; letter-spacing: 1px; }
+  .footer-left span { color: var(--yellow); font-weight: 900; }
+  .footer-right { color: var(--yellow); font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+
+  ul { padding-left: 18px; margin: 8px 0; }
+  ul li { font-size: 12px; color: #444; margin-bottom: 5px; line-height: 1.6; }
+  ul li strong { color: var(--black); }
+</style>
+</head>
+<body>
+
+<div class="print-bar no-print" onclick="window.print()">🖨️ CLICK HERE TO PRINT / SAVE AS PDF</div>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-accent"></div>
+
+    <div class="cover-content">
+      <div class="cover-eyebrow" style="color:var(--black);">Strategic Brand Document</div>
+      <div class="cover-title" style="color:var(--black);">Brand<br><span style="color:var(--black);">Message</span><br>Map</div>
+      <div class="cover-subtitle" style="color:#444;">Full brand messaging strategy for marketing, sales, and internal alignment.</div>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label" style="color:#666;">Prepared By</span>
+          <span class="cover-meta-value" style="color:var(--black);">Muse Marketing</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label" style="color:#666;">Date</span>
+          <span class="cover-meta-value" style="color:var(--black);">March 2026</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label" style="color:#666;">Version</span>
+          <span class="cover-meta-value" style="color:var(--black);">1.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: BRAND FOUNDATION -->
+  <div class="section-divider">
+    <div class="section-num">1</div>
+    <div class="section-title">Core Brand <span>Foundation</span></div>
+  </div>
+  <div class="section">
+    <h3>Brand Purpose</h3>
+    <p>To keep the Permian Basin running — safely, efficiently, and with the kind of care that only comes from people who actually live and work here.</p>
+
+    <h3>Mission Statement</h3>
+    <p>Big D Companies exists to deliver the full scope of oilfield services that operators, landowners, and energy companies depend on — from construction and water management to automation and fabrication — with the safety, craftsmanship, and accountability of a family that built this business from the ground up and plans to be here for the next 50 years.</p>
+
+    <h3>Vision Statement</h3>
+    <p>To be the most trusted, most capable, and most innovative oilfield services company in the Permian Basin — and to set the standard for what a true turnkey partner looks like in the modern energy industry.</p>
+
+    <h3>Core Values</h3>
+    <div class="proof-grid">
+      <div class="proof-item"><div class="proof-icon">🛡️</div><div class="proof-label">Safety First</div><div class="proof-desc">Non-negotiable. Backed by 6 full-time safety professionals.</div></div>
+      <div class="proof-item"><div class="proof-icon">👨‍👩‍👧</div><div class="proof-label">Family Mentality</div><div class="proof-desc">We take care of our people. They take care of our customers.</div></div>
+      <div class="proof-item"><div class="proof-icon">🤝</div><div class="proof-label">Integrity & Ownership</div><div class="proof-desc">We do what we say. We own every outcome, every time.</div></div>
+      <div class="proof-item"><div class="proof-icon">⚡</div><div class="proof-label">Innovation</div><div class="proof-desc">Nearly 50 years of staying ahead of change — on purpose.</div></div>
+      <div class="proof-item"><div class="proof-icon">🔨</div><div class="proof-label">Pride in the Work</div><div class="proof-desc">Blood, sweat, and craftsmanship built Big D. That standard stands.</div></div>
+      <div class="proof-item"><div class="proof-icon">🌱</div><div class="proof-label">Community Roots</div><div class="proof-desc">We don't just work the Permian. We live here. We're invested.</div></div>
+    </div>
+
+    <h3>Brand Promise</h3>
+    <div class="callout">
+      <div class="callout-label">Brand Promise</div>
+      <p>When you call Big D, you get a partner who shows up — with the right people, the right equipment, and the right commitment to get it done safely, on time, and the right way.</p>
+    </div>
+
+    <h3>Positioning Statement</h3>
+    <p>For oil and gas operators, energy companies, and landowners in the Permian Basin and beyond, Big D Companies is the only true turnkey oilfield services partner that combines nearly 50 years of family-owned expertise, a proven safety-first culture, and the innovation to bring new technology to the field faster than anyone else. One relationship. Full scope. The same uncompromising standard on every job.</p>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <div class="section-divider">
+    <div class="section-num">★</div>
+    <div class="section-title">Our <span>Services</span></div>
+  </div>
+
+  <!-- TURNKEY FRAC SERVICES -->
+  <div class="section">
+    <h3>Turnkey Frac Services</h3>
+    <p>Big D is the Permian Basin's true turnkey frac services provider. For nearly 50 years, Big D has offered a comprehensive line of services operators count on to ensure projects run smoothly and finish on time. We continually track our clients' needs and update our services as their operations evolve — because the success of our clients is our business.</p>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">1</div><div class="pillar-name">Design It — In-House Design Team</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D's in-house design team maximizes water volume, earthwork, and liner installation efficiency on every project. Using Civil 3D CAD and Trimble Software, our team brings qualified in-field experience to every phase of the design process — no outside engineers required.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Capabilities</div><p>Civil 3D CAD · Trimble Business Center · Drone survey for topo data · Custom design for pits, roads, locations · Designs loaded directly into 3D machines</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Customer Value</div><p>You tell us what you need and we make it happen — no waiting on outside engineers, no miscommunication between design and build. One team handles both.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">2</div><div class="pillar-name">Build It — Full Service Dirt Construction</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D specializes in frac pits ranging from 500,000 to 2 million barrels for both fresh and produced water applications. With a fleet of over 130 pieces of CAT earthmoving equipment and Trimble 3D Grade Control on every job, Big D delivers precision construction at scale.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Capabilities</div><p>Dozer & motor grading · Excavation · Hauling · Backhoe work · Pad sites · Lease roads · Tank battery pads · Pit closures & remediations · Environmental cleanup</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Customer Value</div><p>130+ CAT machines in the Permian Basin means faster mobilization, fewer delays, and the scale to handle projects of any size — without compromising precision.</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Key Differentiators</div>
+        <div class="claim">Trimble 3D machine control on every frac pit job — operators are guaranteed to build to exact specifications.</div>
+        <div class="claim">In-house drone survey fleet for real-time GPS-quality topo data — results shared within 24 hours via online portal.</div>
+        <div class="claim">Nearly 50 years of oilfield construction experience protects against encroachment on buried lines, fiber optics, and underground wiring.</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">3</div><div class="pillar-name">Line It — Certified Pit Lining Crews</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D employs more than 40 pit lining specialists representing over 350 years of combined experience. Our crews install liners ranging from 6 mil to 100 mil for drilling pits, frac pits, deep buries, and secondary containments — with certified geomembrane technicians and master seamers on every major job.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Capabilities</div><p>Single & double liner systems · HDPE liners · Extrusion welded boots · Geotextile installation · Erosion control blankets · Aeration systems · Bird netting & deterrent systems · Floating frac pit covers · Liner removal & disposal · Load lines</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Customer Value</div><p>More experience installing double-lined storage pits with leak detection systems than any competitor in the Permian Basin. Fully aligned with Texas RRC and New Mexico regulations.</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Key Differentiators</div>
+        <div class="claim">40+ certified specialists · 350+ years of combined crew experience · On-site quality control documentation on every major installation.</div>
+        <div class="claim">Floating frac pit covers reduce evaporative water loss of 1–4 inches per day during hot West Texas summers — a proven cost saver for long-term operations.</div>
+        <div class="claim">In-house aeration systems oxygenate water, prevent H2S buildup, and reduce algal blooms — one system can aerate up to 8 acres of pond.</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">4</div><div class="pillar-name">Treat It — Mobile Water Treatment</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D's mobile water treatment systems handle produced water and flowback using weir-style treatment, Dissolved Air Flotation (DAF), and on-the-fly disinfection — treating up to 50,000 BPD. Every project starts with pre-job sampling to build the right chemistry plan.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Treatment Methods</div><p>Weir Tank Treatment · DAF Treatment · On-the-fly disinfection · Patent-pending custom filtration (90,000 BPD capacity per 3-pod set) · Integrated chemical injection · 24/7 monitoring with daily KPI reports</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Customer Value</div><p>Treat produced or flowback water on the fly from source to frac. Low cost, high volume, fully mobile — available three ways: purchase, rent, or full water treatment service.</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">The Big D DAF Difference</div>
+        <div class="claim">Portable and mobile — no crane required. Faster rig-up, smaller job site footprint than traditional DAF systems.</div>
+        <div class="claim">Built in-house by Big D's fabrication team — available to buy, rent, or operate as a full water treatment service. The DAF "hat trick."</div>
+        <div class="claim">Next-gen SMART filters with automated chemical dosing based on real-time water quality readings — patent pending.</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">5</div><div class="pillar-name">Transfer It — Full-Service Water Transfer</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D operates over 80 miles of 8", 10", and 12" lay flat hose for high-volume water transfer, with multiple 24-hour crews experienced in both fresh and produced water delivery for any size frac operation.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Capabilities</div><p>80+ miles of lay flat hose · 24/7 crew availability · Fresh & produced water · High-volume pit-to-pit transfer · Diesel & electric pump options · Booster pump installation</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Customer Value</div><p>One call gets you crew, equipment, and pipe — ready to move water at scale, around the clock. No coordination required between vendors.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">6</div><div class="pillar-name">Monitor It — Remote Automation & Pit Monitoring</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D's automation division delivers cloud-based SCADA, remote pit level monitoring, camera systems, production automation, and water management tools — all accessible from any internet-enabled device, anywhere.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Capabilities</div><p>Custom cloud-based SCADA · Mobile gas monitoring · PTZ & fixed camera systems · PLC production automation · Water well & transfer automation · Rental automation units · SecureValve™ patented valve control · 3rd party PLC integration</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Customer Value</div><p>Monitor and control your entire operation — wells, generators, frac ponds, and transfers — from a single platform on any device. Custom alarms, tiered alert chains, and daily reports keep you informed around the clock.</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Key Differentiators</div>
+        <div class="claim">Acquired in-house automation company — built proprietary control panels and software from scratch, not reselling a third-party system.</div>
+        <div class="claim">SecureValve™ — patented valve control technology that prevents unauthorized theft of product.</div>
+        <div class="claim">Compatible with nearly all major PLC units currently deployed in the oilfield — switching providers doesn't mean replacing equipment.</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">7</div><div class="pillar-name">Fill It — Water Wells, Generators & Poly Pipe</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D is a licensed water well installer and turnkey supplier of polyethylene pipe, generators, and light towers — providing everything needed to fill, power, and supply a frac site under one roof.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Water Wells</div><p>Licensed TX installer · ½ hp to 200 hp submersible pumps · Shallow to deep Santa Rosa wells · 4 full-time crews · 24/7 service · Booster pumps for long poly runs</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Generators</div><p>450+ unit fleet · 20 kW to 1 MW · Diesel, propane & natural gas · Full-service oil changes every 250 hrs · No hidden surcharges · Light towers available</p></div>
+        </div>
+        <div class="pillar-grid" style="margin-top:14px;">
+          <div class="pillar-card"><div class="pillar-card-label">Poly Pipe</div><p>250+ miles of rental poly pipe · 15+ install crews · Up to 20 miles installed per day · 2"–18" pipe · Custom fabrication for manifolds, load lines & rig move installations · Pipeline trenching & certified composite pipe installation</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Natural Gas Generators</div><p>Uses well completion byproduct gas as fuel — more cost-effective than diesel for long-term applications. Auto-switches to propane if gas supply is inconsistent. Ideal solution while waiting on grid power.</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Key Differentiators — Natural Gas Generators</div>
+        <div class="claim">Natural gas produced as a byproduct of well completions powers the generator — turning a waste stream into a cost-effective fuel source.</div>
+        <div class="claim">Fleet of 450+ rental generators means availability when competitors are tapped out.</div>
+        <div class="claim">Big D installs up to 20 miles of poly pipe in a single day — faster turnaround than traditional single-roll methods.</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">8</div><div class="pillar-name">Fence It — Full-Time Fencing Department</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D's four full-time fencing crews install an average of 4,500 linear feet per frac pit enclosure, handling everything from temporary 3-strand barb fences to permanent multi-acre chain-link enclosures — with custom fabrication available for gates, H-braces, cattle guards, and guillotine gates.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Capabilities</div><p>3–5 strand barbwire · Sheep/goat wire · 8' high game fence · 6' chain link with barb · Guillotine gates · Custom color-coordinated poles · Multi-mile fencing runs · Multi-acre facility enclosures</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Customer Value</div><p>Four dedicated crews with all equipment on hand — concrete mixers, pneumatic t-post drivers, rock drills, jack hammers, and skid steers. No subcontracting. No delays waiting on outside crews.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAC PIT MAINTENANCE -->
+    <h3 style="margin-top:28px;">Frac Pit Maintenance Program</h3>
+    <p>Bacteria in frac water can cause well souring, bore damage, and conductivity issues. Big D's monthly Frac Pond Maintenance program addresses this proactively with aeration systems that oxygenate water and prevent H2S buildup, combined with surface management including debris removal, weed control, fence maintenance, and erosion control.</p>
+  </div>
+
+  <!-- CONSTRUCTION COMPANY -->
+  <div class="section-divider">
+    <div class="section-num">★</div>
+    <div class="section-title">Construction <span>Company</span></div>
+  </div>
+  <div class="section section-alt">
+    <p>Big D Construction handles the full life cycle of your oilfield location — from staking and design through construction, operation, and reclamation. With nearly 50 years of oilfield construction experience, 130+ CAT machines, and in-house 3D GPS precision systems, Big D protects operators from the unexpected on every job.</p>
+
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Drilling Locations, Pad Sites & Lease Roads</span></div>
+        <div class="usecase-card-body">
+          <strong>Full life cycle from staking to reclamation</strong>
+          Builds drilling locations and reserve pits for vertical and multi-well horizontal pads. New and resurfaced lease roads. DOT-certified paved entrances off state highways. Multi-acre yards for offices, warehouses, and employee housing.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Frac Pit Construction</span></div>
+        <div class="usecase-card-body">
+          <strong>100,000 to 2+ million barrel capacity</strong>
+          Multiple full-time crews for fast, efficient builds. 3D grading systems ensure design specs are met. Pits built in lifts and compacted for longevity and quality liner installation. Produced water pit expertise — more double-lined pit experience than any competitor.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Tank Battery Facility Pads</span></div>
+        <div class="usecase-card-body">
+          <strong>Leveled, compacted, and contained</strong>
+          Caliche pads for tank battery and SWD facilities with berms and poly liners for secondary containment. Lease roads and DOT-certified entrances included. Big D's other divisions handle poly pipe, secondary containment, generators, and long-term automation for the same facility.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Pit & Location Remediations</span></div>
+        <div class="usecase-card-body">
+          <strong>Deep bury, closures & reclamation</strong>
+          Deep bury pit closures 18'–22' deep with liner options. Drilling pad and road reclamations for plugged wells with reseeding. Frac pit closures for fresh and produced water pits. Liner removal and disposal included.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Environmental Cleanup</span></div>
+        <div class="usecase-card-body">
+          <strong>Assessment, consultation & cleanup</strong>
+          Big D assesses spills and contaminated areas and handles cleanup in-house using traditional methods. When additional outsourcing is required, Big D consults with the operator on the best path forward.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Drone Services</span></div>
+        <div class="usecase-card-body">
+          <strong>GPS survey-quality data within 24 hours</strong>
+          Survey-grade point cloud data for site design, job progress, and as-built reporting. Results shared via online portal within 24 hours. Available for Big D projects and non-Big D projects alike — all-inclusive or à la carte. Contact: Coby Tomlin · 432-631-4209
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-dark" style="margin-top:20px;">
+      <div class="callout-label">3D GPS Precision</div>
+      <p>Big D operates 130+ pieces of CAT earthmoving equipment equipped with Trimble 3D machine control systems — the most versatile grading technology available. Operators get unprecedented accuracy that conforms precisely to engineered specifications, reduces material overages, and dramatically improves productivity.</p>
+    </div>
+  </div>
+
+  <!-- EQUIPMENT COMPANY -->
+  <div class="section-divider">
+    <div class="section-num">★</div>
+    <div class="section-title">Equipment <span>Company</span></div>
+  </div>
+  <div class="section">
+    <p>Established in 1977, Big D Equipment Company has grown from a single pit lining operation into the Permian Basin's most comprehensive equipment services provider — adding innovative, cost-effective products and services for every phase of drilling and production operations.</p>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num" style="font-size:11px;">OWS</div><div class="pillar-name">Oil / Water Separators — Patented Technology</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D's Oil/Water Separator (OWS) is patented, proprietary technology — not a reseller, not a licensee. Built by Big D. The OWS efficiently separates oil and water on-site, reducing disposal costs and improving produced water quality for reuse or compliant disposal.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Why It Matters</div><p>Operators facing increasing produced water volumes need cost-effective separation solutions that meet regulatory standards. The Big D OWS delivers that without the overhead of large-scale facilities.</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">The Big D Difference</div><p>Patented design. Built in-house. Available as a standalone unit or integrated into Big D's broader water treatment and automation systems for a fully managed solution.</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Key Claims</div>
+        <div class="claim">"We didn't license this technology. We built it — and we patented it."</div>
+        <div class="claim">"The Big D OWS integrates directly with our water treatment and automation systems. One solution, fully managed."</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num" style="font-size:11px;">DAF</div><div class="pillar-name">Dissolved Air Flotation — In-House Fabrication</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D fabricates its own DAF units in-house — and that changes everything. Portable, mobile, and engineered for the oilfield, Big D's DAF units treat produced water and flowback with a smaller footprint, faster rig-up, and no crane required. Available three ways: purchase, rent, or full water treatment service.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Technical Specs</div><p>Treats up to 50,000 BPD · Mobile — no crane required · Faster rig-up & smaller footprint than traditional DAF · Integrated chemical injection · Optional filtration polishing system · 24/7 monitoring with daily KPI reports</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Three Ways to Get It</div><p><strong>Buy it</strong> — own the unit outright for long-term operations.<br><strong>Rent it</strong> — flexible short or long-term rental from Big D's fleet.<br><strong>Full service</strong> — Big D operates it for you as a complete water treatment service.</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Key Claims</div>
+        <div class="claim">"That DAF was in our fabrication shop two weeks ago. Today it's treating water on a Permian job site."</div>
+        <div class="claim">"Buy it. Rent it. Let us run it. Three ways to get cleaner frack water — one company to call."</div>
+        <div class="claim">"Portable, mobile, and built by us. No crane. Faster rig-up. Smaller footprint. Better water."</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:20px;">Additional Equipment Services</h3>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Liner Systems</span></div>
+        <div class="usecase-card-body">
+          <strong>40+ specialists · 350+ years combined experience</strong>
+          6 mil to 100 mil liner installations for drilling pits, frac pits, deep buries, and secondary containments. Certified geomembrane techs and master seamers on every major job. Extrusion welded boots, geotextile, erosion control, aeration, bird netting, floating covers, and load lines all available.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Poly Pipe</span></div>
+        <div class="usecase-card-body">
+          <strong>250+ miles of rental inventory · 15+ crews</strong>
+          2"–18" poly pipe for water and production. Up to 20 miles installed per day. Custom fabrication for manifolds, load lines, risers, and rig move installations. Pipeline trenching and certified composite pipe installation. Banding and transportation services available.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Water Transfer</span></div>
+        <div class="usecase-card-body">
+          <strong>80+ miles of lay flat hose · 24/7 crews</strong>
+          High-volume fresh and produced water transfer for any size frac operation. Diesel transfer pumps (400–3,000 GPM), electric booster pumps (160–250 GPM), and submersible pit pumps up to 200 hp. Fully automatable and remotely monitored.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Generators & Light Towers</span></div>
+        <div class="usecase-card-body">
+          <strong>450+ unit fleet · 20 kW to 1 MW</strong>
+          Diesel, propane, and natural gas options. Full-service oil changes every 250 hours. No hidden surcharges. Natural gas generators ideal for long-term applications — auto-switch to propane if supply is inconsistent. 6 kW light towers with 110V outlets available.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Fencing</span></div>
+        <div class="usecase-card-body">
+          <strong>4 full-time crews · All varieties</strong>
+          Temporary to permanent fencing for oilfield and landowner applications. 3-strand barb to 8' high game fence and 6' chain link. Custom fabricated gates, H-braces, cattle guards, and guillotine gates. Color-coordinated to match company colors.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Water Wells</span></div>
+        <div class="usecase-card-body">
+          <strong>Licensed TX installer · 4 full-time crews · 24/7</strong>
+          Shallow to deep Santa Rosa well installation. ½ hp to 200 hp submersible pumps for wells and frac pits. Rental inventory of 5–25 hp pumps. Pump testing for new and existing wells. Generators available if pole power is unavailable.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Automation</span></div>
+        <div class="usecase-card-body">
+          <strong>Cloud-based SCADA · Built in-house</strong>
+          Custom SCADA, camera systems, PLC production automation, water automation, and rental units. SecureValve™ patented valve control. Compatible with nearly all major oilfield PLC systems. Monitor and control everything from any internet-enabled device.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Drone Services</span></div>
+        <div class="usecase-card-body">
+          <strong>GPS survey-quality data · Results in 24 hours</strong>
+          Site surveys, progress reports, and as-built reporting. Point cloud data for accurate designs, job tracking, and quality monitoring. Available for Big D and non-Big D projects. All-inclusive or à la carte programs.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Trash Trailers</span></div>
+        <div class="usecase-card-body">
+          <strong>120-trailer fleet</strong>
+          Big D's fleet of nearly 120 trash trailers can be set up, emptied, and replaced faster than your crew can fill them up. Available across the Permian Basin.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: PILLARS -->
+  <div class="section-divider">
+    <div class="section-num">2</div>
+    <div class="section-title">Strategic Messaging <span>Pillars</span></div>
+  </div>
+  <div class="section">
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">1</div><div class="pillar-name">Built Here. Built to Last.</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Don Tomlin started Big D in 1977. Three generations of the Tomlin family have grown it, adapted it, and kept it rooted in the same West Texas values it was founded on. That history isn't just a story — it's proof.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Why It Matters</div><p>In an industry full of fly-by-night operators, longevity equals trust. Customers want to know a vendor will be there when something goes wrong.</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Proof Points</div><p>Founded 1977 · 3rd generation family ownership · Deep Midland/Odessa roots · Long-term operator relationships · Wall of Honor employee recognition</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Example Claims</div>
+        <div class="claim">"Almost 50 years. One family. One standard."</div>
+        <div class="claim">"We were here before the boom. We'll be here after it."</div>
+        <div class="claim">"Three generations of Tomlins have built this company. Every job reflects that."</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">2</div><div class="pillar-name">Safety Isn't a Policy. It's Our Culture.</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D employs six full-time safety professionals — a commitment virtually unmatched among oilfield contractors their size. Safety is embedded in hiring, daily operations, bids, and how the team talks about their work.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Why It Matters</div><p>Majors increasingly require documented safety performance before awarding work. A strong TRIR and visible safety culture is a gateway to larger contracts.</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Proof Points</div><p>6 full-time safety staff · TRIR submitted with all major bids · Safety podcast produced · Employees cite safety as a point of pride</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Example Claims</div>
+        <div class="claim">"Six full-time safety professionals. Not because we have to. Because we mean it."</div>
+        <div class="claim">"You can't fake a safety culture. Ours shows up in the payroll, the field, and the record."</div>
+        <div class="claim">"Safe job. Done job."</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">3</div><div class="pillar-name">True Turnkey. One Call. Full Scope.</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D handles construction, water transfer, water treatment, automation, pipe installation, lining systems, fencing, generators, and more — under one roof, with one relationship. That's not a list of services. That's a competitive advantage.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Why It Matters</div><p>Operators managing multiple vendors face coordination risk, billing complexity, and inconsistent quality. One trusted partner eliminates friction and saves real money.</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Proof Points</div><p>10+ service lines · Jobs expand organically across divisions · Sells DAF units to competitors · Full in-house estimating, dispatch, billing, and safety</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Example Claims</div>
+        <div class="claim">"From pad to pipeline. From water treatment to automation. One company. One call."</div>
+        <div class="claim">"When the scope changes, we don't send you somewhere else. We handle it."</div>
+        <div class="claim">"The only truly turnkey oilfield services company in the Permian."</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">4</div><div class="pillar-name">Always on the Leading Edge</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">When water treatment emerged, Big D built a division. When automation became essential, they acquired a company and built their own software. When portable water treatment improved, they began in-house DAF fabrication. This pattern of forward motion is intentional.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Why It Matters</div><p>Operators need partners who bring new technology before it becomes standard. Big D saves customers research time and keeps their operation ahead of the curve.</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Proof Points</div><p>In-house DAF fabrication · Patented OWS · Acquired automation company · Built proprietary control panel software · Natural gas generators (Dec) · OWS (Nov)</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Example Claims</div>
+        <div class="claim">"We don't wait for the industry to catch up. We stay ahead of it."</div>
+        <div class="claim">"If it moves the field forward, Big D's already on it."</div>
+        <div class="claim">"The DAF was in our shop two weeks ago. It's in the field today."</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-header"><div class="pillar-num">5</div><div class="pillar-name">The Big D Difference — People, Pride & Partnership</div></div>
+      <div class="pillar-body">
+        <p class="pillar-desc">Big D employees ride for the brand. They represent it on job sites, in communities, and on ranches. That culture of pride and personal accountability is the intangible that keeps customers coming back and referring others.</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-card-label">Why It Matters</div><p>Most work still comes from relationships. The customer who trusts you refers you. The employee who's proud of their company shows it on the job.</p></div>
+          <div class="pillar-card"><div class="pillar-card-label">Proof Points</div><p>Word-of-mouth primary sales driver · Long-tenure employees · Community involvement · Organic scope expansion from customer trust · "Everybody at Big D is a salesman"</p></div>
+        </div>
+      </div>
+      <div class="pillar-claims">
+        <div class="pillar-card-label">Example Claims</div>
+        <div class="claim">"We don't just work the Permian. We live here. We're invested in it the same way you are."</div>
+        <div class="claim">"Our guys ride for the brand. You'll see it in the work."</div>
+        <div class="claim">"The Big D Difference isn't a tagline. It's what people say when they've worked with us."</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 3: AUDIENCE -->
+  <div class="section-divider">
+    <div class="section-num">3</div>
+    <div class="section-title">Audience Value <span>Messaging</span></div>
+  </div>
+  <div class="section section-alt">
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-card-header"><div class="audience-card-title">Operators / E&P Companies</div></div>
+        <div class="audience-card-body">
+          <div class="audience-tag">They Care About</div>
+          <p>Compliance, safety record, vendor consolidation, documentation, scope flexibility.</p>
+          <div class="audience-tag">Their Problem</div>
+          <p>Managing multiple vendors, avoiding HSE incidents, ensuring water quality, keeping automation current.</p>
+          <div class="msg-box"><p>"Big D gives you one accountable partner for the full scope — with the safety record and track record that holds up under procurement review."</p></div>
+        </div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-card-header"><div class="audience-card-title">Field Supervisors / Rig Managers</div></div>
+        <div class="audience-card-body">
+          <div class="audience-tag">They Care About</div>
+          <p>Speed of response, reliable crews, not babysitting a vendor, keeping operations moving.</p>
+          <div class="audience-tag">Their Problem</div>
+          <p>Getting call-outs handled fast, finding crews who know the work without hand-holding.</p>
+          <div class="msg-box"><p>"Call Big D and it gets handled. Our crews know the work, show up right, and get it done."</p></div>
+        </div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-card-header"><div class="audience-card-title">Procurement / Vendor Management</div></div>
+        <div class="audience-card-body">
+          <div class="audience-tag">They Care About</div>
+          <p>TRIR scores, compliance docs, insurance, scope of services, pricing transparency, vendor reliability.</p>
+          <div class="audience-tag">Their Problem</div>
+          <p>Reducing vendor risk, consolidating service relationships, meeting internal safety benchmarks.</p>
+          <div class="msg-box"><p>"Big D checks every box on your vendor qualification — and then some. We're not just qualified. We're the partner that makes your job easier."</p></div>
+        </div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-card-header"><div class="audience-card-title">Landowners</div></div>
+        <div class="audience-card-body">
+          <div class="audience-tag">They Care About</div>
+          <p>Respect for their land, fair pricing, local knowledge, a contractor they can trust.</p>
+          <div class="audience-tag">Their Problem</div>
+          <p>Finding a contractor who does quality work and treats their property right.</p>
+          <div class="msg-box"><p>"Big D has roots here. We work on the land because we respect it. You'll get the same care we'd give our own property."</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 4: DIFFERENTIATION -->
+  <div class="section-divider">
+    <div class="section-num">4</div>
+    <div class="section-title"><span>Differentiation</span></div>
+  </div>
+  <div class="section">
+    <h3>What Big D Can Say That Competitors Cannot</h3>
+    <table class="diff-table">
+      <tr><th>Differentiator</th><th>The Credible Claim</th></tr>
+      <tr><td>~50 Years in Operation</td><td>Few competitors have verifiable, local longevity in the Permian Basin since 1977.</td></tr>
+      <tr><td>3rd Generation Family Ownership</td><td>Authentically family-owned with named leadership — not a private equity-backed holding company.</td></tr>
+      <tr><td>6 Full-Time Safety Professionals</td><td>"I don't think there's a company that has six full-time safety guys that's a contractor." — Justin Primera</td></tr>
+      <tr><td>True Turnkey (10+ Services)</td><td>The breadth of services under one operational roof is uncommon in the contractor space.</td></tr>
+      <tr><td>In-House DAF Fabrication</td><td>Sell it, rent it, or operate it as a full water treatment service — the DAF "hat trick."</td></tr>
+      <tr><td>Patented Oil/Water Separator</td><td>Proprietary technology — not a reseller, not a licensee. Built by Big D.</td></tr>
+      <tr><td>In-House Automation Software</td><td>Acquired an automation company and built proprietary control panels and software from scratch.</td></tr>
+    </table>
+
+    <h3>Commodity Language to Leave Behind</h3>
+    <table class="diff-table">
+      <tr><th>Avoid</th><th>Why</th></tr>
+      <tr><td><span class="strike">World-class</span></td><td>Overused, unverifiable, zero credibility in oilfield context.</td></tr>
+      <tr><td><span class="strike">Industry-leading</span></td><td>Every competitor says it — means nothing without proof.</td></tr>
+      <tr><td><span class="strike">Solutions provider</span></td><td>Corporate filler. Says nothing about what you actually do.</td></tr>
+      <tr><td><span class="strike">Committed to excellence</span></td><td>Meaningless without specifics. Replace with proof points.</td></tr>
+      <tr><td><span class="strike">One-stop shop</span></td><td>Cliché. Use "true turnkey" instead.</td></tr>
+      <tr><td><span class="strike">Passion for [X]</span></td><td>Doesn't land in a gritty, industrial West Texas context.</td></tr>
+      <tr><td><span class="strike">Best in class</span></td><td>Requires published proof you don't yet have on record.</td></tr>
+    </table>
+  </div>
+
+  <!-- SECTION 5: PROOF -->
+  <div class="section-divider">
+    <div class="section-num">5</div>
+    <div class="section-title">Proof & <span>Credibility</span></div>
+  </div>
+  <div class="section section-alt">
+    <h3>Current Proof Points</h3>
+    <div class="proof-grid">
+      <div class="proof-item"><div class="proof-icon">📅</div><div class="proof-label">Longevity</div><div class="proof-desc">~50 years in operation — founded 1977 by Don Tomlin.</div></div>
+      <div class="proof-item"><div class="proof-icon">🛡️</div><div class="proof-label">Safety</div><div class="proof-desc">6 full-time safety staff. TRIR submitted with major bids.</div></div>
+      <div class="proof-item"><div class="proof-icon">👨‍👩‍👦</div><div class="proof-label">Family Ownership</div><div class="proof-desc">Named leadership: Nick, Coby, Todd, Justin. 3rd generation.</div></div>
+      <div class="proof-item"><div class="proof-icon">🔧</div><div class="proof-label">10+ Services</div><div class="proof-desc">Construction, Water, Automation, Fabrication, Fencing & more.</div></div>
+      <div class="proof-item"><div class="proof-icon">💡</div><div class="proof-label">Patented Tech</div><div class="proof-desc">Patented OWS. In-house DAF. Proprietary automation software.</div></div>
+      <div class="proof-item"><div class="proof-icon">📏</div><div class="proof-label">Scale Indicators</div><div class="proof-desc">80 mi layflat · ~100 mi poly pipe · Growing fabrication team.</div></div>
+    </div>
+
+    <h3>Where to Build Stronger Evidence</h3>
+    <table class="gap-table">
+      <tr><th>Gap</th><th>What Would Fix It</th></tr>
+      <tr><td>No published case studies</td><td>Document 3–5 real jobs: scope, challenge, outcome.</td></tr>
+      <tr><td>No DAF field performance data</td><td>Begin tracking water quality inputs/outputs per job.</td></tr>
+      <tr><td>No volume/scale metrics published</td><td>Quantify: barrels treated, miles of pipe, jobs completed.</td></tr>
+      <tr><td>TRIR not prominently displayed</td><td>Add to website Safety page and sales materials.</td></tr>
+      <tr><td>No customer testimonials</td><td>Collect 3–5 quotes from long-term operator contacts.</td></tr>
+      <tr><td>New products lack track record</td><td>Use "early adopter / fast-to-market" framing while data builds.</td></tr>
+    </table>
+  </div>
+
+  <!-- SECTION 6: USE CASES -->
+  <div class="section-divider">
+    <div class="section-num">6</div>
+    <div class="section-title">Messaging by <span>Use Case</span></div>
+  </div>
+  <div class="section">
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Website Homepage</span></div>
+        <div class="usecase-card-body">
+          <strong>Goal: Immediate credibility + clear services + single CTA</strong>
+          Hero headline options:<br>
+          • "Nearly 50 Years. Every Service. One Standard."<br>
+          • "The Permian's Most Trusted Turnkey Partner."<br>
+          • "Built Here. Built Right. Built to Last."<br><br>
+          Lead with longevity → service grid → safety callout → CTA: "Talk to Our Team"
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>About Page</span></div>
+        <div class="usecase-card-body">
+          <strong>Goal: Tell the human story. Make the family real.</strong>
+          Opening line options:<br>
+          • "Big D started with Don Tomlin, a poly pipe, and a work ethic that hasn't changed in 50 years."<br>
+          • "Some companies say they're family-owned. Big D has three generations of Tomlins to prove it."<br><br>
+          Founding story → growth milestones → named leadership → forward-looking close.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Sales Flyer</span></div>
+        <div class="usecase-card-body">
+          <strong>Headline: One Partner. Every Service. No Excuses.</strong>
+          Subhead: "From construction to water treatment to automation — Big D handles it all."<br><br>
+          3–5 service bullets + safety stat + years in business + CTA phone/email.<br>
+          Tone: Confident, direct, no fluff.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>DAF Unit One-Pager</span></div>
+        <div class="usecase-card-body">
+          <strong>Headline: Better Water. Smaller Footprint. Three Ways to Get It.</strong>
+          The Big D DAF Difference:<br>
+          • Portable and mobile — no crane required<br>
+          • Faster rig-up, smaller footprint<br>
+          • Buy, rent, or full water treatment service<br>
+          • Built in-house by Big D's fabrication team<br><br>
+          CTA: "Call us to put a DAF on your next job."
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Internal Brand Alignment</span></div>
+        <div class="usecase-card-body">
+          <strong>Who: Employees at every level</strong>
+          They care about pride in their work, belonging, being taken care of, and career stability.<br><br>
+          <strong>Core message:</strong> "You don't just work for Big D. You ride for it. Every job you do carries this name — and nearly 50 years of reputation behind it."<br><br>
+          Recommend: one-page internal brand card with values, brand promise, and "what we say / what we do" for all staff.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Social Media Post</span></div>
+        <div class="usecase-card-body">
+          <strong>Heritage post:</strong> "Don Tomlin started Big D in 1977. Three generations later, we're still building ponds, running pipe, and doing whatever it takes. Some things don't change. 🤘 #BigDDifference"<br><br>
+          <strong>Safety post:</strong> "We employ 6 full-time safety professionals. Not because a client required it — because we required it of ourselves."<br><br>
+          <strong>Innovation post:</strong> "That DAF unit was in our fab shop two weeks ago. Today it's treating water on a Permian job site."
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Email Outreach</span></div>
+        <div class="usecase-card-body">
+          <strong>Subject lines:</strong><br>
+          • "One call handles it — construction to water treatment to automation"<br>
+          • "Your current water vendor can't do this"<br>
+          • "50 years in the Permian. Here if you need us."<br><br>
+          Body: 2-sentence intro → 3 capability bullets → safety credibility line → soft CTA.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Trade Show Materials</span></div>
+        <div class="usecase-card-body">
+          <strong>Booth headline: The Big D Difference: 50 Years. Every Service. Your Partner.</strong><br><br>
+          Lead with: safety stats, service breadth icons, DAF and OWS as hero products.<br>
+          Include QR code to website.<br><br>
+          Takeaway card: Service list, key differentiators, and direct contact info.
+        </div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-card-top"><span>Internal Alignment</span></div>
+        <div class="usecase-card-body">
+          <strong>Core message to employees:</strong><br>
+          "You don't just work at Big D. You represent it. Every crew on a job site carries 50 years of this family's reputation. We expect the best because our customers do — and because we owe it to the people who built this before us."<br><br>
+          Recommend: one-page internal brand card with values, brand promise, and "what we say / what we do."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: ELEVATOR -->
+  <div class="section-divider">
+    <div class="section-num">7</div>
+    <div class="section-title">Elevator <span>Messaging</span></div>
+  </div>
+  <div class="section section-alt">
+    <div class="callout" style="margin-bottom:24px;">
+      <div class="callout-label">When to Use Each Version</div>
+      <p>One-sentence description → Introductions, email signatures, social bios. &nbsp;|&nbsp; Elevator pitch → In-person introductions, sales calls, trade show conversations. &nbsp;|&nbsp; Brand summary paragraph → Proposals, capabilities decks, website About page, RFQ submissions.</p>
+    </div>
+    <div class="elevator-block">
+      <div class="elev-label">One-Sentence Description</div>
+      <div class="elev-content">Big D Companies is a third-generation, family-owned oilfield services company based in the Permian Basin — delivering construction, water management, automation, fabrication, and more with nearly 50 years of expertise and a safety culture that puts most competitors to shame.</div>
+    </div>
+    <div class="elevator-block">
+      <div class="elev-label">Short Elevator Pitch (30 Seconds)</div>
+      <div class="elev-content">"Big D Companies has been serving the Permian Basin since 1977 — we're a third-generation, family-owned business that does it all: construction, water transfer and treatment, automation, pit lining, generators, and in-house DAF fabrication and oil/water separators. We're one of the few true turnkey oilfield partners in the region, and we back it all up with six full-time safety professionals and a track record that speaks for itself. One company you can trust for the full scope — that's us."</div>
+    </div>
+    <div class="elevator-block">
+      <div class="elev-label">Brand Summary Paragraph (Website / Proposals / Decks)</div>
+      <div class="elev-content">Founded in 1977 by Don Tomlin and now led by the third generation of the Tomlin family, Big D Companies has grown from a single-service oilfield contractor into one of the Permian Basin's most comprehensive and trusted energy services partners. With more than 10 active service lines — spanning construction, water transfer and treatment, automation, layflat, poly pipe, lining systems, generators, fabrication, fencing, and drones — Big D delivers the full scope that modern operators demand. We employ six full-time safety professionals, maintain a strong TRIR, and have built a culture where every employee takes personal responsibility for doing the job right. We don't just keep up with the industry — we stay ahead of it. That's been the Big D Difference for nearly 50 years. It's not changing.</div>
+    </div>
+
+    <h3>Tagline Territory</h3>
+    <p style="margin-bottom:12px;">Current tagline in use — keep it, it has equity. Build around it with supporting language.</p>
+    <div class="tagline-row">
+      <div class="tagline-chip primary">The Big D Difference ★ PRIMARY</div>
+      <div class="tagline-chip">Built for the Basin.</div>
+      <div class="tagline-chip">Every Service. One Standard.</div>
+      <div class="tagline-chip">Rooted Here. Ready for Anything.</div>
+      <div class="tagline-chip">50 Years. Still Leading.</div>
+    </div>
+    <div class="callout" style="margin-top:16px;">
+      <div class="callout-label">Recommendation</div>
+      <p>Keep "The Big D Difference" as the primary tagline. Add a supporting line for depth: "The Big D Difference: 50 Years. Every Service. One Standard."</p>
+    </div>
+  </div>
+
+  <!-- SECTION 8: TONE & VOICE -->
+  <div class="section-divider">
+    <div class="section-num">8</div>
+    <div class="section-title">Tone & <span>Voice Guidance</span></div>
+  </div>
+  <div class="section">
+    <p>In the Permian Basin, trust is earned through consistency — in the field and in how a company presents itself. Big D's voice should feel the same whether it shows up in a trade show booth, a proposal, a social post, or a conversation at a job site. That consistency is what turns a good first impression into a long-term relationship. The guidelines below ensure every piece of communication sounds like it came from the same company — one that's confident, experienced, and deeply rooted in this community.</p>
+    <div class="voice-cols">
+      <div>
+        <div class="voice-col-head do">✓ Sounds Like Big D</div>
+        <div class="voice-item"><em>"We show up. We do the work. We stand behind it."</em></div>
+        <div class="voice-item"><em>"Three generations built this. We're not cutting corners on the fourth."</em></div>
+        <div class="voice-item"><em>"If you need it done right the first time, you already know who to call."</em></div>
+        <div class="voice-item"><em>"Safety isn't a checkbox at Big D. It's six full-time people whose only job is making sure everyone goes home."</em></div>
+        <div class="voice-item"><em>"We've been running pipe in this basin since before most of our competitors existed."</em></div>
+      </div>
+      <div>
+        <div class="voice-col-head dont">✗ Does NOT Sound Like Big D</div>
+        <div class="voice-item"><em>"We're passionate about delivering world-class solutions..."</em></div>
+        <div class="voice-item"><em>"Leveraging our industry expertise to drive operational excellence..."</em></div>
+        <div class="voice-item"><em>"As a trusted partner, we synergize our capabilities..."</em></div>
+        <div class="voice-item"><em>"We're disrupting the oilfield services space..."</em> <span style="font-size:11px;color:#888;">(too Silicon Valley)</span></div>
+        <div class="voice-item"><em>"Our team is committed to your success!"</em> <span style="font-size:11px;color:#888;">(too generic/cheerful)</span></div>
+      </div>
+    </div>
+
+    <div class="callout-dark" style="margin-top:10px;">
+      <div class="callout-label">Brand Voice in Four Words</div>
+      <p>Confident. Plain-spoken. Proud. Warm.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 9: RECOMMENDATIONS -->
+  <div class="section-divider">
+    <div class="section-num">9</div>
+    <div class="section-title">Practical Messaging <span>Recommendations</span></div>
+  </div>
+  <div class="section section-alt">
+    <h3>Top 3 Themes to Repeat Constantly</h3>
+    <div class="rec-block">
+      <div class="rec-num">1</div>
+      <div class="rec-content">
+        <h4>Safety as a Real, Invested Commitment</h4>
+        <p>Six full-time safety professionals. Lead with the number every time. It's your most credible, specific differentiator. "Safety is our #1 priority" means nothing alone — "6 full-time safety professionals" is real and unmatched.</p>
+      </div>
+    </div>
+    <div class="rec-block">
+      <div class="rec-num">2</div>
+      <div class="rec-content">
+        <h4>Nearly 50 Years of Local Roots & Family Ownership</h4>
+        <p>This beats any competitor built in the last decade. Say it often. Put a face and a name to it — Don Tomlin, the Tomlin family, the community. Make it real, not just a bullet point.</p>
+      </div>
+    </div>
+    <div class="rec-block">
+      <div class="rec-num">3</div>
+      <div class="rec-content">
+        <h4>True Turnkey Capability</h4>
+        <p>Every touchpoint should reinforce that Big D handles what most competitors can't — the full scope, in one relationship, under one standard of quality. One call. Full scope. No hand-offs.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px;">How Big D Talks to Customers</h3>
+    <p style="margin-bottom:16px;">Every customer touchpoint should feel direct, confident, and grounded in real proof. Big D messaging leads with what the customer gets — not just what the company does.</p>
+    <table class="diff-table">
+      <tr><th>Principle</th><th>In Practice</th></tr>
+      <tr><td>Make safety tangible</td><td>"Your crews work alongside a company that employs 6 full-time safety professionals — because your people going home matters to us."</td></tr>
+      <tr><td>Lead with customer outcomes</td><td>"Get cleaner frack water, faster — with mobile DAF units we build, rent, and operate ourselves."</td></tr>
+      <tr><td>Let history do the work</td><td>"You're not breaking in a new vendor. You're calling a company that's been solving problems in this basin since 1977."</td></tr>
+      <tr><td>Keep turnkey simple</td><td>"One call. One scope. One company accountable for all of it."</td></tr>
+    </table>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="section-divider">
+    <div class="section-num">★</div>
+    <div class="section-title">Recommended <span>Next Steps</span></div>
+  </div>
+  <div class="section">
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-card-top yellow">Finalize First</div>
+        <div class="step-card-body">
+          <div class="step-item">Lock brand promise & positioning statement internally</div>
+          <div class="step-item">Approve the 5 messaging pillars with leadership team</div>
+          <div class="step-item">Distribute elevator pitch + brand summary to all team leads</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-card-top black">Rewrite First</div>
+        <div class="step-card-body">
+          <div class="step-item">Website: homepage, about, and service pages (DAF, OWS, Automation, Safety)</div>
+          <div class="step-item">Sales one-pagers for DAF, OWS, Generators, Automation</div>
+          <div class="step-item">Company capabilities deck for proposals and trade shows</div>
+          <div class="step-item">LinkedIn company page — high visibility with procurement/HSE</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-card-top gray">Info That Would Strengthen This Map</div>
+        <div class="step-card-body">
+          <div class="step-item">Current TRIR score to publish</div>
+          <div class="step-item">Volume stats: barrels treated, miles of pipe, jobs completed</div>
+          <div class="step-item">3–5 real customer case studies</div>
+          <div class="step-item">Named customer testimonials (2–3)</div>
+          <div class="step-item">Headshots & bios: Nick, Todd, Coby, Justin</div>
+          <div class="step-item">Don Tomlin founding story in Nick's own words</div>
+          <div class="step-item">Target account hit list for outbound prioritization</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-dark" style="margin-top:10px;">
+      <div class="callout-label">Immediate Quick Win</div>
+      <p>Remove outdated customer logos (Titus, CrownQuest, Concho, etc.) from the current website before anything else — it's a fast fix that eliminates an active credibility problem today.</p>
+    </div>
+    <div style="margin-top:30px; padding: 24px; border-top: 4px solid var(--yellow);">
+      <p style="font-size:14px; line-height:1.8; color:#333;">This message map is a living document. As Big D grows, adds services, and builds out its proof points, the messaging should evolve with it. Muse Marketing is here to make sure every customer touchpoint reflects the brand Big D has spent nearly 50 years earning.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <span>Big D Companies</span> — Brand Message Map v1.0<br>
+      Confidential. For internal and marketing use only.
+    </div>
+    <div class="footer-right">
+      Prepared by Muse Marketing · March 2026
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
